@@ -21,7 +21,6 @@ async function httpFetch(
         response.on('end', () => {
           resolve({
             statusCode: response.statusCode,
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
             data: JSON.parse(chunkedData),
           });
         });
