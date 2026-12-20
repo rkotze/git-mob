@@ -2,8 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { type Author } from '../author';
 import { messageFormatter } from './message-formatter';
 
-function fileExists(error: NodeJS.ErrnoException) {
-  return error.code !== 'ENOENT';
+function fileExists(error: unknown): error is NodeJS.ErrnoException {
+  return error instanceof Error && 'code' in error && error.code !== 'ENOENT';
 }
 
 async function append(messagePath: string, newAuthors: Author[]): Promise<void> {
@@ -18,8 +18,8 @@ async function read(messagePath: string) {
   try {
     return await readFile(messagePath, { encoding: 'utf8' });
   } catch (error: unknown) {
-    if (error && fileExists(error as Error)) {
-      throw error as Error;
+    if (error && fileExists(error)) {
+      throw error;
     }
   }
 }

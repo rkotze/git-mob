@@ -1,13 +1,18 @@
 {
   "name": "git-mob-workspace",
   "version": "4.0.1",
-  "description": "CLI tool for adding co-authors to commits.",
   "private": true,
-  "workspaces": [
-    "packages/git-mob-core",
-    "packages/git-mob",
-    "packages/bob"
+  "description": "CLI tool for adding co-authors to commits.",
+  "license": "MIT",
+  "repository": "github:rkotze/git-mob",
+  "author": "Richard Kotze",
+  "contributors": [
+    "Richard Kotze (https://github.com/rkotze)",
+    "Dennis Ideler (https://github.com/dideler)"
   ],
+  "engines": {
+    "node": ">=16"
+  },
   "scripts": {
     "build": "npm run build --workspaces",
     "checks": "npm run test && npm run lint",
@@ -20,13 +25,11 @@
     "preversion": "npm run checks --workspaces",
     "postversion": "git push --follow-tags"
   },
-  "repository": {
-    "type": "git",
-    "url": "git@github.com:rkotze/git-mob.git"
-  },
-  "engines": {
-    "node": ">=16"
-  },
+  "workspaces": [
+    "packages/git-mob-core",
+    "packages/git-mob",
+    "packages/bob"
+  ],
   "keywords": [
     "cli",
     "cli-app",
@@ -42,20 +45,111 @@
     "xp",
     "social coding"
   ],
-  "author": "Richard Kotze",
-  "license": "MIT",
-  "contributors": [
-    {
-      "name": "Richard Kotze",
-      "url": "https://github.com/rkotze"
-    },
-    {
-      "name": "Dennis Ideler",
-      "url": "https://github.com/dideler"
-    }
-  ],
   "devDependencies": {
     "eslint-plugin-jest": "^29.17.0",
+    "typescript": "^6.0.3",
     "xo": "^5.0.1"
-  }
+  },
+  "xo": [
+    {
+      "space": true,
+      "prettier": "compat"
+    },
+    {
+      "ignores": [
+        "bin",
+        "dist",
+        "test-helpers",
+        "**/test-helpers/**",
+        "**/*.d.ts",
+        "**/*.md",
+        "**/package.json",
+        "**/tsconfig*.json"
+      ]
+    },
+    {
+      "rules": {
+      "no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_"
+        }
+      ],
+      "object-curly-spacing": "off",
+      "curly": [
+        "error",
+        "multi-line"
+      ],
+      "comma-dangle": "off",
+      "ava/no-skip-test": "off",
+      "linebreak-style": "off",
+      "operator-linebreak": [
+        "error",
+        "after",
+        {
+          "overrides": {
+            "?": "ignore",
+            ":": "ignore"
+          }
+        }
+      ],
+      "import/extensions": "off",
+      "unicorn/no-array-reduce": "off",
+      "unicorn/no-array-callback-reference": "off",
+      "unicorn/prefer-module": 0,
+      "unicorn/no-process-exit": 0,
+      "unicorn/prevent-abbreviations": "off",
+      "node/prefer-global/process": 0,
+      "n/prefer-global/process": 0,
+      "n/file-extension-in-import": 0,
+      "object-shorthand": 0,
+      "arrow-body-style": 0,
+      "capitalized-comments": 0,
+      "ava/no-ignored-test-files": "off",
+      "@typescript-eslint/object-curly-spacing": "off",
+      "@typescript-eslint/comma-dangle": "off",
+      "@typescript-eslint/prefer-nullish-coalescing": 0,
+        "@typescript-eslint/parameter-properties": "off",
+        "@typescript-eslint/no-unsafe-call": "off",
+        "@typescript-eslint/no-unsafe-member-access": "off",
+        "@typescript-eslint/no-unsafe-assignment": "off",
+        "@typescript-eslint/no-unsafe-argument": "off",
+        "@typescript-eslint/no-unsafe-return": "off",
+        "@typescript-eslint/strict-boolean-expressions": "off",
+        "@typescript-eslint/no-shadow": "off",
+        "@typescript-eslint/restrict-plus-operands": "off",
+        "@typescript-eslint/prefer-promise-reject-errors": "off",
+        "unicorn/no-non-function-verb-prefix": "off",
+        "unicorn/consistent-boolean-name": "off",
+        "unicorn/prefer-logical-operator-over-ternary": "off",
+        "unicorn/prefer-continue": "off",
+        "regexp/prefer-named-capture-group": "off",
+        "regexp/no-unused-capturing-group": "off",
+        "regexp/no-super-linear-move": "off",
+        "regexp/sort-character-class-elements": "off",
+        "regexp/strict": "off",
+        "regexp/use-ignore-case": "off",
+        "ava/use-true-false": "off",
+        "prefer-arrow-callback": "off",
+        "unicorn/prefer-unicode-code-point-escapes": "off",
+        "unicorn/no-useless-else": "off",
+        "require-unicode-regexp": "off",
+        "markdown/fenced-code-language": "off",
+        "markdown/no-missing-label-refs": "off",
+        "package-json/require-bin-shebang": "off",
+        "package-json/no-empty-fields": "off",
+        "package-json/prefer-type-module": "off",
+        "package-json/prefer-files-field": "off",
+        "package-json/prefer-exports": "off",
+        "package-json/no-install-scripts": "off",
+        "package-json/require-engines": "off",
+        "import-x/no-unassigned-import": "off",
+        "unicorn/consistent-compound-words": "off",
+        "unicorn/no-computed-property-existence-check": "off",
+        "unicorn/prefer-ternary": "off",
+        "unicorn/prefer-early-return": "off",
+        "@eslint-community/eslint-comments/require-description": "off"
+      }
+    }
+  ]
 }
