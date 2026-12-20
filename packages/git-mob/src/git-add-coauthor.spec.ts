@@ -47,6 +47,17 @@ test('adds a coauthor to coauthors file', t => {
   t.deepEqual(addCoauthorActual, addCoauthorExpected);
 });
 
+test('adds a coauthor with a hyphenated domain email', t => {
+  setCoauthorsFile();
+  exec('git add-coauthor tu "Test User" user@kyushu-u.ac.jp');
+
+  const { coauthors } = loadCoauthors();
+  t.deepEqual(coauthors.tu, {
+    name: 'Test User',
+    email: 'user@kyushu-u.ac.jp',
+  });
+});
+
 test('does not add a coauthor to coauthors file if email invalid', t => {
   setCoauthorsFile();
 

@@ -26,3 +26,12 @@ test('email validator returns false for invalid emails', t => {
   t.is(invalidEmail4, false);
   t.is(invalidEmail5, false);
 });
+
+test('email validator allows hyphens in domain labels', t => {
+  t.is(validateEmail('johndoe@kyushu-u.ac.jp'), true);
+  t.is(validateEmail('john.doe@example-corp.com'), true);
+});
+
+test('email validator rejects underscores in domain labels', t => {
+  t.is(validateEmail('johndoe@aol_test.com'), false);
+});
